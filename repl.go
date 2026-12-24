@@ -14,6 +14,7 @@ type config struct {
 	next     *string
 	previous *string
 	pokeapi  pokeapi.Client
+	pokedex  map[string]pokeapi.PokemonDetails
 }
 
 type command struct {
@@ -47,6 +48,12 @@ func getCommands() map[string]command {
 			callback:    explore,
 		},
 
+		"catch": {
+			name:        "catch",
+			description: "Try to catch a Pokemon and add it to your Pokedex",
+			callback:    catch,
+		},
+
 		"exit": {
 			name:        "exit",
 			description: "Exit the Pokedex",
@@ -74,11 +81,7 @@ func startRepl(cfg *config) {
 			var second string
 
 			if cmd, ok := cfg.commands[first]; ok {
-				if first == "explore" && len(cleaned) < 2 {
-					fmt.Println("explore needs an area. usage: explore pastoria-city-area")
-					break
-				}
-				if first == "explore" {
+				if len(cleaned) > 1 {
 					second = cleaned[1]
 				}
 				err := cmd.callback(cfg, &second)

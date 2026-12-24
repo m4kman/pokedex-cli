@@ -8,6 +8,7 @@ func main() {
 	config := config{
 		commands: getCommands(),
 		pokeapi:  client,
+		pokedex:  make(map[string]pokeapi.PokemonDetails),
 		next:     nil,
 		previous: nil,
 	}
