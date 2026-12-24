@@ -7,10 +7,14 @@ import (
 	"strings"
 )
 
+type config struct {
+	commands map[string]command
+}
+
 type command struct {
 	name        string
 	description string
-	callback    func() error
+	callback    func(*config) error
 }
 
 func getCommands() map[string]command {
@@ -34,8 +38,7 @@ func cleanInput(text string) []string {
 	return cleaned
 }
 
-func startRepl() {
-	commands := getCommands()
+func startRepl(cfg *config) {
 	scanner := bufio.NewScanner(os.Stdin)
 
 	for {
@@ -46,8 +49,8 @@ func startRepl() {
 			cleaned := cleanInput(input)
 			first := cleaned[0]
 
-			if cmd, ok := commands[first]; ok {
-				err := cmd.callback()
+			if cmd, ok := cfg.commands[first]; ok {
+				err := cmd.callback(cfg)
 				if err != nil {
 					err = fmt.Errorf("%w", err)
 					fmt.Println(err)
