@@ -35,25 +35,31 @@ func getCommands() map[string]command {
 			description: "Displays 20 location areas of the Pokemon world",
 			callback:    commandMapf,
 		},
-
 		"mapb": {
 			name:        "mapb",
 			description: "Displays previous 20 location areas of the Pokemon world",
 			callback:    commandMapb,
 		},
-
 		"explore": {
 			name:        "explore",
 			description: "Explore a Pokemon world area",
 			callback:    explore,
 		},
-
 		"catch": {
 			name:        "catch",
 			description: "Try to catch a Pokemon and add it to your Pokedex",
 			callback:    catch,
 		},
-
+		"inspect": {
+			name:        "inspect",
+			description: "Show the details of a Pokemon you have caught",
+			callback:    inspect,
+		},
+		"pokedex": {
+			name:        "pokedex",
+			description: "Display your pokedex",
+			callback:    pokedex,
+		},
 		"exit": {
 			name:        "exit",
 			description: "Exit the Pokedex",
