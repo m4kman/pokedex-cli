@@ -19,23 +19,18 @@ type config struct {
 type command struct {
 	name        string
 	description string
-	callback    func(*config) error
+	callback    func(c *config, s *string) error
 }
 
 func getCommands() map[string]command {
 	return map[string]command{
-		"exit": {
-			name:        "exit",
-			description: "Exit the Pokedex",
-			callback:    exit,
-		},
 		"help": {
 			name:        "help",
 			description: "Displays a help message",
 			callback:    help,
 		},
-		"mapf": {
-			name:        "mapf",
+		"map": {
+			name:        "map",
 			description: "Displays 20 location areas of the Pokemon world",
 			callback:    commandMapf,
 		},
@@ -44,6 +39,18 @@ func getCommands() map[string]command {
 			name:        "mapb",
 			description: "Displays previous 20 location areas of the Pokemon world",
 			callback:    commandMapb,
+		},
+
+		"explore": {
+			name:        "explore",
+			description: "Explore a Pokemon world area",
+			callback:    explore,
+		},
+
+		"exit": {
+			name:        "exit",
+			description: "Exit the Pokedex",
+			callback:    exit,
 		},
 	}
 }
@@ -64,9 +71,17 @@ func startRepl(cfg *config) {
 			input := scanner.Text()
 			cleaned := cleanInput(input)
 			first := cleaned[0]
+			var second string
 
 			if cmd, ok := cfg.commands[first]; ok {
-				err := cmd.callback(cfg)
+				if first == "explore" && len(cleaned) < 2 {
+					fmt.Println("explore needs an area. usage: explore pastoria-city-area")
+					break
+				}
+				if first == "explore" {
+					second = cleaned[1]
+				}
+				err := cmd.callback(cfg, &second)
 				if err != nil {
 					err = fmt.Errorf("%w", err)
 					fmt.Println(err)

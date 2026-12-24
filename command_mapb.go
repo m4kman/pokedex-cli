@@ -4,12 +4,12 @@ import (
 	"fmt"
 )
 
-func commandMapb(cfg *config) error {
+func commandMapb(cfg *config, _ *string) error {
 	if cfg.previous == nil {
 		return fmt.Errorf("you're on the first page")
 	}
 
-	areas, err := cfg.pokeapi.GetAreas(cfg.previous)
+	areas, err := cfg.pokeapi.GetLocations(cfg.previous)
 	if err != nil {
 		return err
 	}

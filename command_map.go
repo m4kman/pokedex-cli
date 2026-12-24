@@ -4,8 +4,8 @@ import (
 	"fmt"
 )
 
-func commandMapf(cfg *config) error {
-	locationAreas, err := cfg.pokeapi.GetAreas(cfg.next)
+func commandMapf(cfg *config, _ *string) error {
+	locationAreas, err := cfg.pokeapi.GetLocations(cfg.next)
 	if err != nil {
 		return err
 	}
