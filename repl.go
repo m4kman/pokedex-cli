@@ -5,10 +5,15 @@ import (
 	"fmt"
 	"os"
 	"strings"
+
+	"github.com/m4kman/pokedex-cli/internal/pokeapi"
 )
 
 type config struct {
 	commands map[string]command
+	next     *string
+	previous *string
+	pokeapi  pokeapi.Client
 }
 
 type command struct {
@@ -28,6 +33,17 @@ func getCommands() map[string]command {
 			name:        "help",
 			description: "Displays a help message",
 			callback:    help,
+		},
+		"mapf": {
+			name:        "mapf",
+			description: "Displays 20 location areas of the Pokemon world",
+			callback:    commandMapf,
+		},
+
+		"mapb": {
+			name:        "mapb",
+			description: "Displays previous 20 location areas of the Pokemon world",
+			callback:    commandMapb,
 		},
 	}
 }
